@@ -1,9 +1,11 @@
 #!name = Google 搜索重定向
-#!desc = 将 google.cn 和 www.google.cn 跳转到 www.google.com，保留路径和搜索参数。HTTPS 需启用 MitM。
+#!desc = scccroom · 2026-12-14 · 将 google.cn 和 www.google.cn 跳转到 www.google.com，保留路径和搜索参数。HTTPS 需启用 MitM。
 #!author = scccroom[https://github.com/scccroom]
-#!date = 2026-12-14
+#!homepage = https://github.com/scccroom/Stash
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Google.png
 #!loon_version = 3.5.1(978)
+#!date = 2026-12-14
+#!version = 2026.12.14.2
 
 [Rewrite]
 request if ${url} ~= /^(?:https:\/\/(?:www\.)?google\.cn(?::443)?|http:\/\/(?:www\.)?google\.cn(?::80)?)(?=\/|\?|$)/i then redirect(302, "https://www.google.com")
