@@ -924,7 +924,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
     var result = value && typeof value === "object" ? value : {};
     try {
       var url = (__stashRequest && __stashRequest.url) || "";
-      var isBrowse = /^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(?:\?.*)?$/i.test(url);
+      var isBrowse = /^https?:\/\/youtubei(?:-att)?\.googleapis\.com\/youtubei\/v1\/browse(?:\?.*)?$/i.test(url);
       if (isBrowse && __stashOption("homeFeedPatch", true)) {
         var body = __stashBytes(result.body) || __stashBytes(__stashResponse && __stashResponse.body);
         if (body) {
@@ -2115,9 +2115,40 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
             ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD))))),
     );
   }
+  // Only drop a dedicated Shorts shelf. Preserve mixed shelves, unknown
+  // renderers, pagination data and the Shorts player/guide endpoints.
+  // Layout reference: devchristian1337/loon-plugins, src/YouTube/response.js.
+  function isShortsShelf(bytes) {
+    try {
+      const renderers = wireFields(bytes).filter(field => field.no >= 1000000);
+      if (renderers.length !== 1 || renderers[0].no !== 51845067 || renderers[0].wire !== 2) return false;
+      const content = bytesField(renderers[0].data, 5, true);
+      if (!content || wireFields(content).length !== 1) return false;
+      const reel = bytesField(content, 51431404, true);
+      if (!reel) return false;
+      const cells = wireFields(reel).filter(field => field.no === 1);
+      return cells.length > 0 && cells.every(cell => {
+        if (cell.wire !== 2) return false;
+        const card = wireFields(cell.data).filter(field => field.no >= 1000000);
+        if (card.length !== 1 || card[0].no !== 153515154 || card[0].wire !== 2) return false;
+        const element = bytesField(card[0].data, 172660663, true);
+        if (!element || wireFields(element).some(field => field.no === 3)) return false;
+        const context = binaryAt(element, [1, 168777401]);
+        if (!context) return false;
+        const layout = binaryAt(context, [3, 172035250, 1]);
+        const model = bytesField(context, 5, true);
+        if (!layout || !model || !/^shorts_video_cell\.eml-fe(?:\|[0-9a-f]{1,16})?$/i.test(utf8.decode(layout))) return false;
+        const fields = wireFields(model);
+        return fields.length === 1 && fields[0].wire === 2 && fields[0].no === 519005951;
+      });
+    } catch {
+      return false;
+    }
+  }
+
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
+    { hideShortsShelves = false, blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
   ) {
     let changed = transformMenus(message);
     if (onTheGo)
@@ -2188,6 +2219,8 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
         for (let index = 0; index < child.length; index++) {
           const item = child[index];
           const direct =
+            (hideShortsShelves && name === "sectionListSupportedRenderers" &&
+              item.shelfRenderer && isShortsShelf(item[wireState].bytes)) ||
             (filterTabs && isStoreTab(item)) ||
             (filterAttachments && item.products?.length) ||
             (filterPromoted && containsMarker(item));
@@ -2732,6 +2765,29 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
     return { kind: section.kind, body: rewriteBinaryPath(bytes, [no], () => section.body) };
   }
 
+  function filterShortsPages(bytes, endpoint) {
+    const fields = endpoint === "search" ? [7, 10] : endpoint === "browse" ? [10] : [8];
+    for (const field of fields) {
+      bytes = rewriteBinaryPath(bytes, [field], command => {
+        try {
+          for (const list of [49399797, 51779776]) {
+            command = rewriteBinaryPath(command, [list], data => {
+              const entries = wireFields(data);
+              const kept = entries.filter(entry =>
+                entry.no !== 1 || entry.wire !== 2 || !isShortsShelf(entry.data)
+              );
+              return kept.length === entries.length ? data : concatBytes(kept.map(entry => entry.raw));
+            });
+          }
+        } catch {
+          // Leave unfamiliar continuation formats intact.
+        }
+        return command;
+      });
+    }
+    return bytes;
+  }
+
   function cleanSearchContinuation(bytes) {
     for (const field of [7, 10]) {
       bytes = rewriteBinaryPath(bytes, [field], (command) => {
@@ -2760,7 +2816,7 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
     get_watch: ["Watch", transformWatch],
   };
   function apiMain() {
-    let cleanedSearch;
+    let cleanedBody;
     try {
       const endpoint = $request.url.split("?")[0].split("/youtubei/v1/")[1];
       const route = Object.hasOwn(ROUTES, endpoint) && ROUTES[endpoint];
@@ -2768,8 +2824,12 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       const [type, transform] = route,
         messageCodec = codec(type);
       const original = $response.body;
-      const body = endpoint === "search" ? cleanSearchContinuation(original) : original;
-      if (body !== original) cleanedSearch = { body };
+      let body = endpoint === "search" ? cleanSearchContinuation(original) : original;
+      if (body !== original) cleanedBody = { body };
+      if (__stashOption("hideShortsShelves", false) && ["browse", "search", "next"].includes(endpoint)) {
+        body = filterShortsPages(body, endpoint);
+      }
+      if (body !== original) cleanedBody = { body };
       const options = readOptions({
         blockUpload: true,
         blockShorts: false,
@@ -2777,10 +2837,10 @@ async function __stashTranslateBody(bytes, options, url, httpClient, logger) {
       const message = messageCodec.fromBinary(body);
       if (options.autoHd !== false) cacheQuality(responsePlayers(type, message));
       if (transform(message, options)) return $done({ body: messageCodec.toBinary(message) });
-      $done(cleanedSearch ?? {});
+      $done(cleanedBody ?? {});
     } catch (error) {
       console.log("YouTube response: " + error);
-      $done(cleanedSearch);
+      $done(cleanedBody);
     }
   }
 

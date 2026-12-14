@@ -1219,9 +1219,40 @@ return module.exports;
             ((blockGames && containsMarker(field.data, GAME_CARD)) || (blockStore && containsMarker(field.data, STORE_CARD))))),
     );
   }
+  // Only drop a dedicated Shorts shelf. Preserve mixed shelves, unknown
+  // renderers, pagination data and the Shorts player/guide endpoints.
+  // Layout reference: devchristian1337/loon-plugins, src/YouTube/response.js.
+  function isShortsShelf(bytes) {
+    try {
+      const renderers = wireFields(bytes).filter(field => field.no >= 1000000);
+      if (renderers.length !== 1 || renderers[0].no !== 51845067 || renderers[0].wire !== 2) return false;
+      const content = bytesField(renderers[0].data, 5, true);
+      if (!content || wireFields(content).length !== 1) return false;
+      const reel = bytesField(content, 51431404, true);
+      if (!reel) return false;
+      const cells = wireFields(reel).filter(field => field.no === 1);
+      return cells.length > 0 && cells.every(cell => {
+        if (cell.wire !== 2) return false;
+        const card = wireFields(cell.data).filter(field => field.no >= 1000000);
+        if (card.length !== 1 || card[0].no !== 153515154 || card[0].wire !== 2) return false;
+        const element = bytesField(card[0].data, 172660663, true);
+        if (!element || wireFields(element).some(field => field.no === 3)) return false;
+        const context = binaryAt(element, [1, 168777401]);
+        if (!context) return false;
+        const layout = binaryAt(context, [3, 172035250, 1]);
+        const model = bytesField(context, 5, true);
+        if (!layout || !model || !/^shorts_video_cell\.eml-fe(?:\|[0-9a-f]{1,16})?$/i.test(utf8.decode(layout))) return false;
+        const fields = wireFields(model);
+        return fields.length === 1 && fields[0].wire === 2 && fields[0].no === 519005951;
+      });
+    } catch {
+      return false;
+    }
+  }
+
   function transformContent(
     message,
-    { blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
+    { hideShortsShelves = false, blockGames = true, blockVerticalLive = false, jumpAhead = true, blockStore = true, blockAi = true, onTheGo = true } = {},
   ) {
     let changed = transformMenus(message);
     if (onTheGo)
@@ -1292,6 +1323,8 @@ return module.exports;
         for (let index = 0; index < child.length; index++) {
           const item = child[index];
           const direct =
+            (hideShortsShelves && name === "sectionListSupportedRenderers" &&
+              item.shelfRenderer && isShortsShelf(item[wireState].bytes)) ||
             (filterTabs && isStoreTab(item)) ||
             (filterAttachments && item.products?.length) ||
             (filterPromoted && containsMarker(item));
