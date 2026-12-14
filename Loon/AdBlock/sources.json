@@ -1,0 +1,33 @@
+{
+  "version": "2026.12.14.1",
+  "upstream": [
+    [
+      "v2fly/domain-list-community",
+      "de0da556efcedcde5a4f8e8499207418de689981"
+    ],
+    [
+      "VirgilClyne/GetSomeFries",
+      "b4aa767bcbc4d39bea5b549a3277a00517891d1e"
+    ],
+    [
+      "scccroom/Stash",
+      "5fc9a5f281836b8113202e30311518efea4bed9b"
+    ]
+  ],
+  "v2files": [
+    "alibaba",
+    "baidu",
+    "bytedance",
+    "tencent",
+    "kuaishou",
+    "google",
+    "jd",
+    "netease",
+    "sina",
+    "unity",
+    "unitychina",
+    "xiaomi",
+    "category-ads",
+    "category-httpdns-cn"
+  ]
+}

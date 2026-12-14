@@ -1,0 +1,551 @@
+Gamersky_AdBlock_Loon.plugin DOMAIN,adsmind.gdtimg.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,adsmind.ugdtimg.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api-htp.beizi.biz,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,api.htp.ad-scope.com.cn,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,ef-dongfeng.tanx.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,gdfp.gifshow.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,ifs.tanx.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,mi.gdt.qq.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,mobads.baidu.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,open.e.kuaishou.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,pgdt.gtimg.cn,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,pgdt.ugdtimg.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,sdk.1rtb.net,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,sdk.beizi.biz,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,sdk.e.qq.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,sf3-be-pack.pglstatp-toutiao.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,t-dsp.pinduoduo.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,v2mi.gdt.qq.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN,win.gdt.qq.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,admobile.top,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,fancyapi.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,fancydsp.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,inmobi.cn,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,inmobi.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,inmobicdn.net,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,mintegral.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,mobvista.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,mtgglobals.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,rayjump.com,REJECT
+Gamersky_AdBlock_Loon.plugin DOMAIN-SUFFIX,sigmob.cn,REJECT
+data/alibaba a.alimama.cn @ads
+data/alibaba adash-c.m.taobao.com @ads @telemetry
+data/alibaba adash-c.ut.taobao.com @ads @telemetry
+data/alibaba adash.m.taobao.com @ads @telemetry
+data/alibaba adashbc.m.taobao.com @ads @telemetry
+data/alibaba adashbc.ut.taobao.com @ads @telemetry
+data/alibaba adashx.m.taobao.com @ads @telemetry
+data/alibaba adashx4ae.ut.taobao.com @ads @telemetry
+data/alibaba adashx4yt.m.taobao.com @ads @telemetry
+data/alibaba adashxgc.ut.taobao.com @ads @telemetry
+data/alibaba adsh.m.taobao.com @ads @telemetry
+data/alibaba adtrack.quark.cn @ads
+data/alibaba c-adash.m.taobao.com @ads @telemetry
+data/alibaba fourier.taobao.com @ads
+data/alibaba g.click.taobao.com @ads
+data/alibaba h-adashx.ut.taobao.com @ads @telemetry
+data/alibaba h-adashx4yt.ut.taobao.com @ads @telemetry
+data/alibaba m-adash.m.taobao.com @ads @telemetry
+data/alibaba marketing.alibaba.com @ads
+data/alibaba nbsdk-baichuan.taobao.com @ads
+data/alibaba retcode.taobao.com @ads @telemetry
+data/alibaba tns.simba.taobao.com @ads
+data/alibaba track.lc.quark.cn @ads
+data/alibaba v6-adashx.ut.taobao.com @ads @telemetry
+data/baidu adscdn.baidu.com @ads
+data/baidu adx.xiaodutv.com @ads
+data/baidu afd.baidu.com @ads
+data/baidu afdconf.baidu.com @ads
+data/baidu baifen.music.baidu.com @ads
+data/baidu bzclk.baidu.com @ads
+data/baidu cb.baidu.com @ads
+data/baidu cbjs.baidu.com @ads
+data/baidu cm.baidu.com @ads
+data/baidu cpro.baidu.com @ads
+data/baidu cpro.baidustatic.com @ads
+data/baidu cpu.baidu.com @ads
+data/baidu cstm.baidu.com @ads
+data/baidu drmcmm.baidu.com @ads
+data/baidu duiwai.baidu.com @ads
+data/baidu dup.baidustatic.com @ads
+data/baidu eclick.baidu.com @ads
+data/baidu ecma.bdimg.com @ads
+data/baidu ecmb.bdimg.com @ads
+data/baidu ecmc.bdimg.com @ads
+data/baidu eduad.baidu.com @ads
+data/baidu eiv.baidu.com @ads
+data/baidu fclick.baidu.com @ads
+data/baidu fclog.baidu.com @ads @telemetry
+data/baidu h2tcbox.baidu.com @ads
+data/baidu hao123union.baidu.com @ads
+data/baidu hm.baidu.com @ads
+data/baidu hmma.baidu.com @ads
+data/baidu imgstat.baidu.com @ads
+data/baidu iwanad.baidu.com @ads
+data/baidu miaowu.baidu.com @ads
+data/baidu mipcache.bdstatic.com @ads
+data/baidu mobads-logs.baidu.com @ads
+data/baidu mobads-pre-config.cdn.bcebos.com @ads
+data/baidu mobads.baidu.com @ads
+data/baidu mountain.zhidao.baidu.com @ads
+data/baidu nsclick.baidu.com @ads
+data/baidu nsclickvideo.baidu.com @ads
+data/baidu pimlog.baidu.com @ads @telemetry
+data/baidu pos.baidu.com @ads
+data/baidu sclick.baidu.com @ads
+data/baidu spcode.baidu.com @ads
+data/baidu tcbox.baidu.com @ads
+data/baidu ubmcvideo.baidustatic.com @ads
+data/baidu union.baidu.com @ads
+data/baidu unionimage.baidu.com @ads
+data/baidu wangmeng.baidu.com @ads
+data/baidu wkctj.baidu.com @ads
+data/baidu wm.baidu.com @ads
+data/baidu zz.bdstatic.com @ads
+data/bytedance ad.toutiao.com @ads
+data/bytedance bds.snssdk.com @ads
+data/bytedance byteadverts.com @ads
+data/bytedance csjplatform.com @ads
+data/bytedance ctobsnssdk.com @ads
+data/bytedance dig.bdurl.net @ads
+data/bytedance extlog.snssdk.com @ads @telemetry
+data/bytedance i.snssdk.com @ads
+data/bytedance log.zijieapi.com @ads @telemetry
+data/bytedance mcs.snssdk.com @ads
+data/bytedance pangle.cn @ads
+data/bytedance pangolin-dsp-toutiao-b.com @ads
+data/bytedance pangolin-dsp-toutiao.com @ads
+data/bytedance pangolin-hl.snssdk.com @ads
+data/bytedance pangolin-lf.snssdk.com @ads
+data/bytedance pangolin-lq.snssdk.com @ads
+data/bytedance pangolin-sdk-toutiao-b.com @ads
+data/bytedance pangolin-sdk-toutiao.com @ads
+data/bytedance pangolin-sdk-toutiao1.com @ads
+data/bytedance pangolin.snssdk.com @ads
+data/bytedance panplayable-toutiao-b.com @ads
+data/bytedance panplayable-toutiao.com @ads
+data/bytedance pglstatp-sdk-toutiao.com @ads
+data/bytedance pglstatp-snssdk-toutiao.com @ads
+data/bytedance pglstatp-toutiao-b.com @ads
+data/bytedance pglstatp-toutiao.com @ads
+data/bytedance sf3-ttcdn-tos.pstatp.com @ads
+data/bytedance shoppingads.cn @ads
+data/category-ads 51.la
+data/category-ads 51y5.net
+data/category-ads a.adtng.com
+data/category-ads aaxads.com
+data/category-ads ad-srv.net
+data/category-ads ad.12306.cn
+data/category-ads ad.hpplay.cn
+data/category-ads ad.wang502.com
+data/category-ads adbutter.net
+data/category-ads adc.hpplay.cn
+data/category-ads adeng.hpplay.cn
+data/category-ads ads.huan.tv
+data/category-ads ads.huantest.com
+data/category-ads ads.trafficjunky.net
+data/category-ads ads.wteam.xyz
+data/category-ads adtechus.com
+data/category-ads adtrue.com
+data/category-ads advapi.joyplus.tv
+data/category-ads advapikj.joyplus.tv
+data/category-ads adxprtz.com
+data/category-ads analytics-data.io
+data/category-ads analytics.umetrip.com
+data/category-ads applovin.com
+data/category-ads applvn.com
+data/category-ads appsflyersdk.com
+data/category-ads atom-data.io
+data/category-ads atrace.chelaile.net.cn
+data/category-ads beizi.biz
+data/category-ads cdn.banclip.com
+data/category-ads cfts1tifqr.com
+data/category-ads china-caa.org
+data/category-ads chinaciaf.org
+data/category-ads click.ali213.net
+data/category-ads cnaa123.com
+data/category-ads contentabc.com
+data/category-ads cretgate.com
+data/category-ads data.flurry.com
+data/category-ads decide.mixpanel.com
+data/category-ads emogi.com
+data/category-ads ero-advertising.com
+data/category-ads eroadvertising.com
+data/category-ads evt.mxplay.com
+data/category-ads exoclick.com
+data/category-ads exosrv.com
+data/category-ads full:logs.ads.vungle.com
+data/category-ads g1.tagtic.cn
+data/category-ads go2.global
+data/category-ads gozendata.com
+data/category-ads gz-data.com
+data/category-ads gzads.com
+data/category-ads hubcloud.com.cn
+data/category-ads iabchina.cn
+data/category-ads img-bss.csdn.net
+data/category-ads imglnkc.com
+data/category-ads imglnkd.com
+data/category-ads inner-active.mobi
+data/category-ads innovid.com
+data/category-ads ipinyou.com
+data/category-ads ipinyou.com.cn
+data/category-ads ironbeast.io
+data/category-ads jads.co
+data/category-ads jl3.yjaxa.top
+data/category-ads js-agent.newrelic.com
+data/category-ads juicyads.com
+data/category-ads kepler-37b.com
+data/category-ads kuyun.com
+data/category-ads leanplum.com
+data/category-ads logs.chelaile.net.cn
+data/category-ads lqc006.com
+data/category-ads mlog.hiido.com
+data/category-ads moat.com
+data/category-ads moatads.com
+data/category-ads mobwithad.com
+data/category-ads mopub.com
+data/category-ads onesignal.com
+data/category-ads optaim.com
+data/category-ads pbmp.ali213.net
+data/category-ads pub.network
+data/category-ads reachmax.cn
+data/category-ads realsrv.com
+data/category-ads reyun.com
+data/category-ads s4yxaqyq95.com
+data/category-ads sensors.umetrip.com.cn
+data/category-ads shhs-ydd8x2.yjrmss.cn
+data/category-ads shuzilm.cn
+data/category-ads ssp.api.tappx.com
+data/category-ads static.hotjar.com
+data/category-ads static.javhd.com
+data/category-ads static.sensorsdata.cn
+data/category-ads telecome.cn
+data/category-ads tm-banners.gamingadult.com
+data/category-ads toboads.com
+data/category-ads trafficfactory.biz
+data/category-ads tsyndicate.com
+data/category-ads uberads.com
+data/category-ads unioncom.cc
+data/category-ads wwads.cn
+data/category-ads xy-log.tagtic.cn
+data/category-ads yfanads.cn
+data/category-ads yfanads.com
+data/category-ads ylog.hiido.com
+data/category-ads zhugeapi.com
+data/category-ads zhugeapi.net
+data/category-ads zhugeio.com
+data/category-ads zxid-api.mobileservice.cn
+data/category-ads zxid-m.mobileservice.cn
+data/category-httpdns-cn apidns.kwd.inkuai.com @ads
+data/category-httpdns-cn dns.iqiyi.com @ads
+data/category-httpdns-cn dns.jd.com @ads
+data/category-httpdns-cn dns.qiyipic.iqiyi.com @ads
+data/category-httpdns-cn dns.weibo.cn @ads
+data/category-httpdns-cn dns.weixin.qq.com @ads
+data/category-httpdns-cn dns.weixin.qq.com.cn @ads
+data/category-httpdns-cn doh.iqiyi.com @ads
+data/category-httpdns-cn doh.ptqy.gitv.tv @ads
+data/category-httpdns-cn dotserver.douyucdn.cn @ads
+data/category-httpdns-cn hdns.ksyun.com @ads
+data/category-httpdns-cn httpdns-api.aliyuncs.com @ads
+data/category-httpdns-cn httpdns-browser.platform.dbankcloud.cn @ads
+data/category-httpdns-cn httpdns-sc.aliyuncs.com @ads
+data/category-httpdns-cn httpdns-sdk.n.netease.com @ads
+data/category-httpdns-cn httpdns.alicdn.com @ads
+data/category-httpdns-cn httpdns.baidu.com @ads
+data/category-httpdns-cn httpdns.baidubce.com @ads
+data/category-httpdns-cn httpdns.bcelive.com @ads
+data/category-httpdns-cn httpdns.bilivideo.com @ads
+data/category-httpdns-cn httpdns.browser.miui.com @ads
+data/category-httpdns-cn httpdns.c.cdnhwc2.com @ads
+data/category-httpdns-cn httpdns.cctv.com @ads
+data/category-httpdns-cn httpdns.danuoyi.tbcache.com @ads
+data/category-httpdns-cn httpdns.gslb.yy.com @ads
+data/category-httpdns-cn httpdns.huaweicloud.com @ads
+data/category-httpdns-cn httpdns.kg.qq.com @ads
+data/category-httpdns-cn httpdns.kwd.inkuai.com @ads
+data/category-httpdns-cn httpdns.meituan.com @ads
+data/category-httpdns-cn httpdns.music.163.com @ads
+data/category-httpdns-cn httpdns.n.netease.com @ads
+data/category-httpdns-cn httpdns.n.shifen.com @ads
+data/category-httpdns-cn httpdns.ocloud.heytapmobi.com @ads
+data/category-httpdns-cn httpdns.ocloud.oppomobile.com @ads
+data/category-httpdns-cn httpdns.platform.dbankcloud.cn @ads
+data/category-httpdns-cn httpdns.platform.dbankcloud.com @ads
+data/category-httpdns-cn httpdns.pro @ads
+data/category-httpdns-cn httpdns.push.heytapmobi.com @ads
+data/category-httpdns-cn httpdns.push.oppomobile.com @ads
+data/category-httpdns-cn httpdns.volcengineapi.com @ads
+data/category-httpdns-cn httpdns.yunxindns.com @ads
+data/category-httpdns-cn httpdns.zhihu.com @ads
+data/category-httpdns-cn httpdns.zybang.com @ads
+data/category-httpdns-cn httpdns1.cc.cdnhwc5.com @ads
+data/category-httpdns-cn httpdnsmultiapivip.meituan.com @ads
+data/category-httpdns-cn httpdnsvip.meituan.com @ads
+data/category-httpdns-cn httpsdns.baidu.com @ads
+data/category-httpdns-cn kuaishou.httpdns.pro @ads
+data/category-httpdns-cn lofter.httpdns.c.163.com @ads
+data/category-httpdns-cn music.httpdns.c.163.com @ads
+data/google 2mdn-cn.net @ads
+data/google 2mdn.net @ads
+data/google admob-cn.com @ads
+data/google admob.com @ads
+data/google adsense.com @ads
+data/google adsensecustomsearchads.com @ads
+data/google adsenseformobileapps.com @ads
+data/google adservice.google.com @ads
+data/google adtrafficquality.google @ads
+data/google advertisercommunity.com @ads
+data/google advertiserscommunity.com @ads
+data/google adwords-community.com @ads
+data/google adwords.com @ads
+data/google adwordsexpress.com @ads
+data/google analytics-alv.google.com @ads
+data/google app-ads-services.com @ads
+data/google app-analytics-services-att.com @ads
+data/google app-analytics-services.com @ads
+data/google app-measurement-cn.com @ads
+data/google app-measurement.com @ads
+data/google doubleclick-cn.net @ads
+data/google doubleclick.cn @ads
+data/google doubleclick.com @ads
+data/google doubleclick.net @ads
+data/google fcmatch.google.com @ads
+data/google full:analytics.google.com @ads
+data/google google-analytics-cn.com @ads
+data/google google-analytics.com @ads
+data/google googleadapis.com @ads
+data/google googleadapis.l.google.com @ads
+data/google googleads-cn.com @ads
+data/google googleads.com @ads
+data/google googleadservices-cn.com @ads
+data/google googleadservices.com @ads
+data/google googleadsserving.cn @ads
+data/google googleanalytics.com @ads
+data/google googleoptimize-cn.com @ads
+data/google googleoptimize.com @ads
+data/google googlesyndication-cn.com @ads
+data/google googlesyndication.com @ads
+data/google googletagmanager-cn.com @ads
+data/google googletagmanager.com @ads
+data/google googletagservices-cn.com @ads
+data/google googletagservices.com @ads
+data/google googletraveladservices-cn.com @ads
+data/google googletraveladservices.com @ads
+data/google googlevads-cn.com @ads
+data/google mail-ads.google.com @ads
+data/google marketingplatform.google.com @ads
+data/google mobileads.google.com @ads
+data/google pagead.l.google.com @ads
+data/google partnerad.l.google.com @ads
+data/google urchin.com @ads
+data/jd ads-union.jd.com @ads
+data/jd ads.union.jd.com @ads
+data/jd c-nfa.jd.com @ads
+data/jd cps.360buy.com @ads
+data/jd gia.jd.com @ads
+data/jd img-x.jd.com @ads
+data/jd jzt.jd.com @ads
+data/jd stat.m.jd.com @ads @telemetry
+data/kuaishou adbkwai.com @ads
+data/kuaishou adkwai.com @ads
+data/kuaishou adukwai.com @ads
+data/kuaishou e.kuaishou.cn @ads
+data/kuaishou e.kuaishou.com @ads
+data/kuaishou full:log-sdk.gifshow.com @ads @telemetry
+data/kuaishou full:wlog.kuaishou.com @ads @telemetry
+data/netease a.youdao.com @ads
+data/netease admusicpic.music.126.net @ads
+data/netease ads.music.126.net @ads
+data/netease analytics.163.com @ads @telemetry
+data/netease crash.163.com @ads @telemetry
+data/netease crashlytics.163.com @ads @telemetry
+data/netease g.163.com @ads
+data/netease iadmat.nosdn.127.net @ads
+data/netease iadmatapk.nosdn.127.net @ads
+data/netease iadmusicmat.music.126.net @ads
+data/netease iadmusicmatvideo.music.126.net @ads
+data/netease sentry.music.163.com @ads @telemetry
+data/netease youdaoads.com @ads
+data/sina ad.sina.com.cn @ads
+data/sina ad.us.sinaimg.cn @ads
+data/sina adbox.sina.com.cn @ads
+data/sina adimg.mobile.sina.cn @ads
+data/sina adimg.uve.weibo.com @ads
+data/sina ads.sina.com @ads
+data/sina alitui.weibo.com @ads
+data/sina beacon.sina.com.cn @ads @telemetry
+data/sina biz.weibo.com @ads
+data/sina click.uve.mobile.sina.cn @ads
+data/sina click.uve.weibo.com @ads
+data/sina log.mix.sina.com.cn @ads
+data/sina log.sina.cn @ads @telemetry
+data/sina log2.sina.cn @ads @telemetry
+data/sina mixer.sina.cn @ads
+data/sina p4p.sina.com.cn @ads
+data/sina rs.sinajs.cn @ads
+data/sina sa.sina.cn @ads
+data/sina sbeacon.sina.com.cn @ads @telemetry
+data/sina sdkclick.mobile.sina.cn @ads
+data/sina slog.sina.cn @ads @telemetry
+data/sina slog.sina.com.cn @ads @telemetry
+data/sina wapwbclick.mobile.sina.cn @ads
+data/sina wbclick.mobile.sina.cn @ads
+data/tencent ad.browser.qq.com @ads
+data/tencent ad.qq.com @ads
+data/tencent ad.qun.qq.com @ads
+data/tencent ad.weixin.qq.com @ads
+data/tencent adfilter.imtt.qq.com @ads
+data/tencent adnet.qq.com @ads
+data/tencent adping.qq.com @ads
+data/tencent adpm.app.qq.com @ads
+data/tencent adsclick.qq.com @ads
+data/tencent adsfile.qq.com @ads
+data/tencent adshmmsg.qq.com @ads
+data/tencent adslvfile.qq.com @ads
+data/tencent adslvseed.qq.com @ads
+data/tencent adsmind.apdcdn.tc.qq.com @ads
+data/tencent adsqqclick.qq.com @ads
+data/tencent adstestview.qq.com @ads
+data/tencent adsview.qq.com @ads
+data/tencent adsview2.qq.com @ads
+data/tencent adv.app.qq.com @ads
+data/tencent adver.qq.com @ads
+data/tencent beacon.cdn.qq.com @ads @telemetry
+data/tencent beacon.qq.com @ads @telemetry
+data/tencent beaconcdn.qq.com @ads @telemetry
+data/tencent btrace.qq.com @ads @telemetry
+data/tencent bugly.qq.com @ads @telemetry
+data/tencent e.qq.com @ads
+data/tencent gdt.qq.com @ads
+data/tencent gdtimg.com @ads
+data/tencent hq-tracking.qq.com @ads
+data/tencent htrace.wetvinfo.com @!cn @ads @telemetry
+data/tencent isdspeed.qq.com @ads
+data/tencent log.tbs.qq.com @ads @telemetry
+data/tencent mdt.qq.com @ads
+data/tencent monitor.uu.qq.com @ads @telemetry
+data/tencent mpush.qq.com @ads
+data/tencent mtrace.qq.com @ads @telemetry
+data/tencent pgdt.gtimg.cn @ads
+data/tencent pingjs.qq.com @ads
+data/tencent pmir.3g.qq.com @ads
+data/tencent push.qq.com @ads
+data/tencent qqdata.ab.qq.com @ads
+data/tencent report.qqweb.qq.com @ads @telemetry
+data/tencent rmonitor.qq.com @ads @telemetry
+data/tencent sngmta.qq.com @ads @telemetry
+data/tencent tajs.qq.com @ads
+data/tencent tcss.qq.com @ads
+data/tencent tencentads.com @ads
+data/tencent tpstelemetry.tencent.com @ads @telemetry
+data/tencent trace.qq.com @ads @telemetry
+data/tencent ugdtimg.com @ads
+data/tencent wit.qq.com @ads
+data/unity analytics.cloud.unity3d.com @ads @telemetry
+data/unity cdp.cloud.unity3d.com @ads
+data/unity config.uca.cloud.unity3d.com @ads
+data/unity iads.unity3d.com @ads
+data/unity perf-events.cloud.unity3d.com @ads @telemetry
+data/unity perf.cloud.unity3d.com @ads @telemetry
+data/unity prd-lender.cdp.internal.unity3d.com @ads
+data/unity unityads.unity3d.com @ads
+data/unitychina ads.unitychina.cn @ads
+data/unitychina splash-ads.cdn.unity.cn @ads
+data/unitychina splash-ads.unitychina.cn @ads
+data/unitychina unityads.unity.cn @ads
+data/unitychina unityads.unitychina.cn @ads
+data/xiaomi a.market.xiaomi.com @ads
+data/xiaomi ad.intl.xiaomi.com @ads
+data/xiaomi ad.mi.com @ads
+data/xiaomi ad.xiaomi.com @ads
+data/xiaomi ad1.xiaomi.com @ads
+data/xiaomi admob.xiaomi.com @ads
+data/xiaomi adv.sec.intl.miui.com @ads
+data/xiaomi adv.sec.miui.com @ads
+data/xiaomi data.mistat.india.xiaomi.com @ads @telemetry
+data/xiaomi data.mistat.intl.xiaomi.com @ads @telemetry
+data/xiaomi data.mistat.rus.xiaomi.com @ads @telemetry
+data/xiaomi data.mistat.xiaomi.com @ads @telemetry
+data/xiaomi logupdate.avlyun.sec.miui.com @ads @telemetry
+data/xiaomi misc.in.duokanbox.com @ads
+data/xiaomi sentry.d.mi.com @ads @telemetry
+data/xiaomi sentry.d.xiaomi.net @ads @telemetry
+data/xiaomi stats.music.xiaomi.com @ads @telemetry
+data/xiaomi tjqonline.cn @ads
+data/xiaomi tracker.ai.xiaomi.com @ads
+data/xiaomi tracker.xiaomixiaoai.com @ads
+data/xiaomi tracking.miui.com @ads
+ruleset/HTTPDNS.Block.list DOMAIN,aedns.weixin.qq.com
+ruleset/HTTPDNS.Block.list DOMAIN,dns.jd.com
+ruleset/HTTPDNS.Block.list DOMAIN,dns.weibo.cn
+ruleset/HTTPDNS.Block.list DOMAIN,dns.weixin.qq.com
+ruleset/HTTPDNS.Block.list DOMAIN,dns.weixin.qq.com.cn
+ruleset/HTTPDNS.Block.list DOMAIN,dnspod.meituan.httpdns.qcloud.com
+ruleset/HTTPDNS.Block.list DOMAIN,dnspod.meituan.httpdns.start.qcloud.com
+ruleset/HTTPDNS.Block.list DOMAIN,doh.iqiyi.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns-api.aliyuncs.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns-sc.aliyuncs.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns-sdk.n.netease.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.alicdn.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.baidu.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.baidubce.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.bcelive.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.bilivideo.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.c.cdnhwc2.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.calorietech.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.immomo.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.kg.qq.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.meituan.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.music.163.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.n.netease.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.ocloud.oppomobile.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.push.oppomobile.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.volcengineapi.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.yunxindns.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdns.yunxinfw.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdnsmultiapi.meituan.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpdnsmultiapivip.meituan.com
+ruleset/HTTPDNS.Block.list DOMAIN,httpsdns.baidu.com
+ruleset/HTTPDNS.Block.list DOMAIN,lofter.httpdns.c.163.com
+ruleset/HTTPDNS.Block.list DOMAIN,music.httpdns.c.163.com
+ruleset/HTTPDNS.Block.list DOMAIN,resolvers-cn.httpdns.aliyuncs.com
+ruleset/HTTPDNS.Block.list DOMAIN,yuyin-httpdns.gslb.yy.com
+ruleset/HTTPDNS.Block.list DOMAIN-SUFFIX,httpdns.pro
+ruleset/HTTPDNS.Block.list IP-CIDR,101.124.19.122/32
+ruleset/HTTPDNS.Block.list IP-CIDR,103.224.222.208/32
+ruleset/HTTPDNS.Block.list IP-CIDR,115.236.121.195/32
+ruleset/HTTPDNS.Block.list IP-CIDR,115.236.121.51/32
+ruleset/HTTPDNS.Block.list IP-CIDR,118.89.204.198/32
+ruleset/HTTPDNS.Block.list IP-CIDR,119.29.29.98/32
+ruleset/HTTPDNS.Block.list IP-CIDR,119.29.29.99/32
+ruleset/HTTPDNS.Block.list IP-CIDR,123.151.54.50/32
+ruleset/HTTPDNS.Block.list IP-CIDR,180.76.76.112/32
+ruleset/HTTPDNS.Block.list IP-CIDR,180.76.76.200/32
+ruleset/HTTPDNS.Block.list IP-CIDR,180.76.76.220/32
+ruleset/HTTPDNS.Block.list IP-CIDR,182.254.116.117/32
+ruleset/HTTPDNS.Block.list IP-CIDR,182.254.118.119/32
+ruleset/HTTPDNS.Block.list IP-CIDR,202.90.108.13/32
+ruleset/HTTPDNS.Block.list IP-CIDR,202.90.110.46/32
+ruleset/HTTPDNS.Block.list IP-CIDR,203.107.1.0/24
+ruleset/HTTPDNS.Block.list IP-CIDR,39.97.128.148/32
+ruleset/HTTPDNS.Block.list IP-CIDR,39.97.130.51/32
+ruleset/HTTPDNS.Block.list IP-CIDR,42.187.182.106/32
+ruleset/HTTPDNS.Block.list IP-CIDR,42.187.182.123/32
+ruleset/HTTPDNS.Block.list IP-CIDR,42.187.184.154/32
+ruleset/HTTPDNS.Block.list IP-CIDR,42.81.232.18/32
+ruleset/HTTPDNS.Block.list IP-CIDR,59.111.239.61/32
+ruleset/HTTPDNS.Block.list IP-CIDR,59.111.239.62/32
+ruleset/HTTPDNS.Block.list IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128
+ruleset/HTTPDNS.Block.list IP-CIDR6,2402:4e00:1900:1700:0:9554:1ad9:c3a/128
+ruleset/HTTPDNS.Block.list IP-CIDR6,2402:db40:5100:1011::5/128
+ruleset/HTTPDNS.Block.list IP-CIDR6,240e:928:1400:10::25/128

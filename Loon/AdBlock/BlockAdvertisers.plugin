@@ -1,0 +1,238 @@
+#!name = 广告平台拦截器
+#!desc = 200 条广告平台规则，不含 HTTPDNS。纯规则测试版，无脚本和解密。
+#!author = scccroom[https://github.com/scccroom]
+#!homepage = https://github.com/scccroom/Stash
+#!category = 去广告
+#!date = 2026-12-14
+#!version = 2026.12.14.1
+
+# Derived and modified by scccroom, 2026-12-14. GPL-3.0-only. No warranty.
+# https://www.gnu.org/licenses/gpl-3.0.txt
+# Sources and corresponding code in the accompanying source package.
+# https://github.com/v2fly/domain-list-community/tree/de0da556efcedcde5a4f8e8499207418de689981
+# https://github.com/scccroom/Stash/tree/5fc9a5f281836b8113202e30311518efea4bed9b
+# MIT License
+# 
+# Copyright (c) 2018-2019 V2Ray
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+
+[Rule]
+
+# 广告平台
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN,ads.api.vungle.com,REJECT
+DOMAIN,ads.supersonicads.com,REJECT
+DOMAIN,adx.tanx.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao2.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao3.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao4.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao5.com,REJECT
+DOMAIN,api.htp.ad-scope.com.cn,REJECT
+DOMAIN,api.vungle.com,REJECT
+DOMAIN,cdn-lb.vungle.com,REJECT
+DOMAIN,config.ads.vungle.com,REJECT
+DOMAIN,ef-dongfeng.tanx.com,REJECT
+DOMAIN,gdfp.gifshow.com,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,ifs.tanx.com,REJECT
+DOMAIN,init.supersonicads.com,REJECT
+DOMAIN,logs.ads.vungle.com,REJECT
+DOMAIN,open.e.kuaishou.com,REJECT
+DOMAIN,pagead2.google.com,REJECT
+DOMAIN,pubads.g.doubleclick.net,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,securepubads.g.doubleclick.net,REJECT
+DOMAIN,static.doubleclick.net,REJECT
+DOMAIN,t-dsp.pinduoduo.com,REJECT
+DOMAIN-SUFFIX,2mdn-cn.net,REJECT
+DOMAIN-SUFFIX,2mdn.net,REJECT
+DOMAIN-SUFFIX,a.alimama.cn,REJECT
+DOMAIN-SUFFIX,a.youdao.com,REJECT
+DOMAIN-SUFFIX,aaxads.com,REJECT
+DOMAIN-SUFFIX,ad-srv.net,REJECT
+DOMAIN-SUFFIX,ad.12306.cn,REJECT
+DOMAIN-SUFFIX,ad.browser.qq.com,REJECT
+DOMAIN-SUFFIX,ad.hpplay.cn,REJECT
+DOMAIN-SUFFIX,ad.intl.xiaomi.com,REJECT
+DOMAIN-SUFFIX,ad.mi.com,REJECT
+DOMAIN-SUFFIX,ad.qq.com,REJECT
+DOMAIN-SUFFIX,ad.qun.qq.com,REJECT
+DOMAIN-SUFFIX,ad.sina.com.cn,REJECT
+DOMAIN-SUFFIX,ad.toutiao.com,REJECT
+DOMAIN-SUFFIX,ad.us.sinaimg.cn,REJECT
+DOMAIN-SUFFIX,ad.wang502.com,REJECT
+DOMAIN-SUFFIX,ad.xiaomi.com,REJECT
+DOMAIN-SUFFIX,ad1.xiaomi.com,REJECT
+DOMAIN-SUFFIX,adbkwai.com,REJECT
+DOMAIN-SUFFIX,adbox.sina.com.cn,REJECT
+DOMAIN-SUFFIX,adbutter.net,REJECT
+DOMAIN-SUFFIX,adc.hpplay.cn,REJECT
+DOMAIN-SUFFIX,adeng.hpplay.cn,REJECT
+DOMAIN-SUFFIX,adimg.mobile.sina.cn,REJECT
+DOMAIN-SUFFIX,adimg.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,adkwai.com,REJECT
+DOMAIN-SUFFIX,admob-apps.com,REJECT
+DOMAIN-SUFFIX,admob-cn.com,REJECT
+DOMAIN-SUFFIX,admob.com,REJECT
+DOMAIN-SUFFIX,admob.xiaomi.com,REJECT
+DOMAIN-SUFFIX,admobile.top,REJECT
+DOMAIN-SUFFIX,admusicpic.music.126.net,REJECT
+DOMAIN-SUFFIX,adn-plus.com.cn,REJECT
+DOMAIN-SUFFIX,adnet.qq.com,REJECT
+DOMAIN-SUFFIX,adping.qq.com,REJECT
+DOMAIN-SUFFIX,adpm.app.qq.com,REJECT
+DOMAIN-SUFFIX,ads-union.jd.com,REJECT
+DOMAIN-SUFFIX,ads.huan.tv,REJECT
+DOMAIN-SUFFIX,ads.huantest.com,REJECT
+DOMAIN-SUFFIX,ads.music.126.net,REJECT
+DOMAIN-SUFFIX,ads.sina.com,REJECT
+DOMAIN-SUFFIX,ads.union.jd.com,REJECT
+DOMAIN-SUFFIX,ads.unity3d.com,REJECT
+DOMAIN-SUFFIX,ads.unitychina.cn,REJECT
+DOMAIN-SUFFIX,adscdn.baidu.com,REJECT
+DOMAIN-SUFFIX,adsclick.qq.com,REJECT
+DOMAIN-SUFFIX,adsensecustomsearchads.com,REJECT
+DOMAIN-SUFFIX,adsenseformobileapps.com,REJECT
+DOMAIN-SUFFIX,adservice.google.com,REJECT
+DOMAIN-SUFFIX,adservice.google.com.hk,REJECT
+DOMAIN-SUFFIX,adsfile.qq.com,REJECT
+DOMAIN-SUFFIX,adshmmsg.qq.com,REJECT
+DOMAIN-SUFFIX,adslvfile.qq.com,REJECT
+DOMAIN-SUFFIX,adslvseed.qq.com,REJECT
+DOMAIN-SUFFIX,adsmind.apdcdn.tc.qq.com,REJECT
+DOMAIN-SUFFIX,adsqqclick.qq.com,REJECT
+DOMAIN-SUFFIX,adsrvr.org,REJECT
+DOMAIN-SUFFIX,adstestview.qq.com,REJECT
+DOMAIN-SUFFIX,adsview.qq.com,REJECT
+DOMAIN-SUFFIX,adsview2.qq.com,REJECT
+DOMAIN-SUFFIX,adtechus.com,REJECT
+DOMAIN-SUFFIX,adtrue.com,REJECT
+DOMAIN-SUFFIX,adukwai.com,REJECT
+DOMAIN-SUFFIX,adv.app.qq.com,REJECT
+DOMAIN-SUFFIX,adv.sec.intl.miui.com,REJECT
+DOMAIN-SUFFIX,adv.sec.miui.com,REJECT
+DOMAIN-SUFFIX,advapi.joyplus.tv,REJECT
+DOMAIN-SUFFIX,advapikj.joyplus.tv,REJECT
+DOMAIN-SUFFIX,adver.qq.com,REJECT
+DOMAIN-SUFFIX,adx.xiaodutv.com,REJECT
+DOMAIN-SUFFIX,adxprtz.com,REJECT
+DOMAIN-SUFFIX,afd.baidu.com,REJECT
+DOMAIN-SUFFIX,afdconf.baidu.com,REJECT
+DOMAIN-SUFFIX,alitui.weibo.com,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,applovin.com,REJECT
+DOMAIN-SUFFIX,applvn.com,REJECT
+DOMAIN-SUFFIX,beizi.biz,REJECT
+DOMAIN-SUFFIX,byteadverts.com,REJECT
+DOMAIN-SUFFIX,cbjs.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidu.com,REJECT
+DOMAIN-SUFFIX,cpro.baidustatic.com,REJECT
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,doubleclick.cn,REJECT
+DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
+DOMAIN-SUFFIX,eduad.baidu.com,REJECT
+DOMAIN-SUFFIX,exoclick.com,REJECT
+DOMAIN-SUFFIX,exosrv.com,REJECT
+DOMAIN-SUFFIX,fancyapi.com,REJECT
+DOMAIN-SUFFIX,fancydsp.com,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN-SUFFIX,gdtimg.com,REJECT
+DOMAIN-SUFFIX,googleadapis.com,REJECT
+DOMAIN-SUFFIX,googleadapis.l.google.com,REJECT
+DOMAIN-SUFFIX,googleads-cn.com,REJECT
+DOMAIN-SUFFIX,googleadsserving.cn,REJECT
+DOMAIN-SUFFIX,googlesyndication-cn.com,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,googletagservices-cn.com,REJECT
+DOMAIN-SUFFIX,googletagservices.com,REJECT
+DOMAIN-SUFFIX,googlevads-cn.com,REJECT
+DOMAIN-SUFFIX,gzads.com,REJECT
+DOMAIN-SUFFIX,iadmat.nosdn.127.net,REJECT
+DOMAIN-SUFFIX,iadmatapk.nosdn.127.net,REJECT
+DOMAIN-SUFFIX,iadmusicmat.music.126.net,REJECT
+DOMAIN-SUFFIX,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN-SUFFIX,iads.unity3d.com,REJECT
+DOMAIN-SUFFIX,inmobi.cn,REJECT
+DOMAIN-SUFFIX,inmobi.com,REJECT
+DOMAIN-SUFFIX,inmobicdn.net,REJECT
+DOMAIN-SUFFIX,inner-active.mobi,REJECT
+DOMAIN-SUFFIX,innovid.com,REJECT
+DOMAIN-SUFFIX,ipinyou.com,REJECT
+DOMAIN-SUFFIX,ipinyou.com.cn,REJECT
+DOMAIN-SUFFIX,iwanad.baidu.com,REJECT
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+DOMAIN-SUFFIX,mail-ads.google.com,REJECT
+DOMAIN-SUFFIX,mintegral.com,REJECT
+DOMAIN-SUFFIX,moatads.com,REJECT
+DOMAIN-SUFFIX,mobads-logs.baidu.com,REJECT
+DOMAIN-SUFFIX,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN-SUFFIX,mobads.baidu.com,REJECT
+DOMAIN-SUFFIX,mobileads.google.com,REJECT
+DOMAIN-SUFFIX,mobvista.com,REJECT
+DOMAIN-SUFFIX,mobwithad.com,REJECT
+DOMAIN-SUFFIX,mopub.com,REJECT
+DOMAIN-SUFFIX,mtgglobals.com,REJECT
+DOMAIN-SUFFIX,optaim.com,REJECT
+DOMAIN-SUFFIX,p4p.sina.com.cn,REJECT
+DOMAIN-SUFFIX,pagead.l.google.com,REJECT
+DOMAIN-SUFFIX,pangle.io,REJECT
+DOMAIN-SUFFIX,pangleglobal.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-hl.snssdk.com,REJECT
+DOMAIN-SUFFIX,pangolin-lf.snssdk.com,REJECT
+DOMAIN-SUFFIX,pangolin-lq.snssdk.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin.snssdk.com,REJECT
+DOMAIN-SUFFIX,panplayable-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,panplayable-toutiao.com,REJECT
+DOMAIN-SUFFIX,partnerad.l.google.com,REJECT
+DOMAIN-SUFFIX,pgdt.gtimg.cn,REJECT
+DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com,REJECT
+DOMAIN-SUFFIX,pglstatp-toutiao.com,REJECT
+DOMAIN-SUFFIX,pos.baidu.com,REJECT
+DOMAIN-SUFFIX,pub.network,REJECT
+DOMAIN-SUFFIX,rayjump.com,REJECT
+DOMAIN-SUFFIX,reachmax.cn,REJECT
+DOMAIN-SUFFIX,shoppingads.cn,REJECT
+DOMAIN-SUFFIX,sigmob.cn,REJECT
+DOMAIN-SUFFIX,splash-ads.cdn.unity.cn,REJECT
+DOMAIN-SUFFIX,splash-ads.unitychina.cn,REJECT
+DOMAIN-SUFFIX,ssp.api.tappx.com,REJECT
+DOMAIN-SUFFIX,tns.simba.taobao.com,REJECT
+DOMAIN-SUFFIX,toboads.com,REJECT
+DOMAIN-SUFFIX,uberads.com,REJECT
+DOMAIN-SUFFIX,ubmcvideo.baidustatic.com,REJECT
+DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,unionimage.baidu.com,REJECT
+DOMAIN-SUFFIX,unityads.unity.cn,REJECT
+DOMAIN-SUFFIX,unityads.unity3d.com,REJECT
+DOMAIN-SUFFIX,unityads.unitychina.cn,REJECT
+DOMAIN-SUFFIX,wangmeng.baidu.com,REJECT
+DOMAIN-SUFFIX,wm.baidu.com,REJECT
+DOMAIN-SUFFIX,wwads.cn,REJECT
+DOMAIN-SUFFIX,yfanads.cn,REJECT
+DOMAIN-SUFFIX,yfanads.com,REJECT
+DOMAIN-SUFFIX,youdaoads.com,REJECT

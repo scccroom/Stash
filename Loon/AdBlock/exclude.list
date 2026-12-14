@@ -1,0 +1,15 @@
+# One domain or single-host CIDR per line. Parent suffixes covering protected hosts are omitted.
+1.12.12.12/32
+223.6.6.6/32
+cloudflare-dns.com
+dns.alidns.com
+dns.google
+doh.pub
+g.click.taobao.com
+googleadservices.com
+i.snssdk.com
+mpush.qq.com
+onesignal.com
+push.qq.com
+s.click.taobao.com
+www.googleadservices.com
