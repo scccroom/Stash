@@ -4,7 +4,7 @@
 #!loon_version = 3.5.1(978)
 
 [Rewrite]
-request if ${url} ~= /^https?:\/\/(?:www\.)?google\.cn(?=\/|\?|$)/ then redirect(302, "https://www.google.com")
+request if ${url} ~= /^(?:https:\/\/(?:www\.)?google\.cn(?::443)?|http:\/\/(?:www\.)?google\.cn(?::80)?)(?=\/|\?|$)/i then redirect(302, "https://www.google.com")
 
 [Mitm]
 hostname = google.cn, www.google.cn
