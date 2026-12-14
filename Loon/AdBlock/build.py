@@ -65,6 +65,9 @@ def build():
                 '', '# Derived and modified by scccroom, '+date+'. GPL-3.0-only. No warranty.',
                 '# https://www.gnu.org/licenses/gpl-3.0.txt',
                 '# Sources and corresponding code in the accompanying source package.']
+        if name == 'AdBlock':
+            header.insert(4, '#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/RemoveAds.png')
+            header.append('# Icon: RemoveAds.png by luestr/IconResource (CC BY-NC-SA 4.0, unchanged) https://creativecommons.org/licenses/by-nc-sa/4.0/')
         for repo,sha in cfg['upstream']:
             if repo.startswith('Virgil') and name=='BlockAdvertisers':continue
             if repo.startswith('sccc') and name=='BlockHTTPDNS':continue
