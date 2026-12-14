@@ -1,5 +1,5 @@
 #!name = Google 搜索重定向
-#!desc = scccroom · 2026-12-14 · 将 google.cn 和 www.google.cn 跳转到 www.google.com，保留路径和搜索参数。HTTPS 需启用 MitM。
+#!desc = 将 google.cn 和 www.google.cn 跳转到 www.google.com，保留路径和搜索参数。HTTPS 需启用 MitM。
 #!author = scccroom[https://github.com/scccroom]
 #!homepage = https://github.com/scccroom/Stash
 #!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Google.png
