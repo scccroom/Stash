@@ -5,7 +5,6 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parent
 cfg=json.loads((ROOT/'sources.json').read_text(encoding='utf8'))
 version=cfg['version']
-date=datetime.strptime(version.rsplit('.',1)[0],'%Y.%m.%d').date().isoformat()
 
 def lines(file):
     for l in (ROOT/file).read_text(encoding='utf8').splitlines():
@@ -58,11 +57,18 @@ def build():
         ('BlockAdvertisers','广告平台拦截器',f'{len(ads)} 条广告平台规则，不含 HTTPDNS',[('广告平台',ads)]),
         ('BlockHTTPDNS','HTTPDNS 拦截器',f'{len(dns)} 条 HTTPDNS 规则，不改 DNS 设置',[('HTTPDNS',dns)])]
     for name,title,desc,sections in products:
-        header=[f'#!name = {title}',f'#!desc = {desc}。纯规则测试版，无脚本和解密。',
+        if name == 'AdBlock':
+            desc = f"{cfg['release']} · {desc}。无需脚本或 HTTPS 解密。"
+            revision = version
+        else:
+            desc = f'{desc}。纯规则测试版，无脚本和解密。'
+            revision = cfg['split_version']
+        release_date = datetime.strptime(revision.rsplit('.',1)[0],'%Y.%m.%d').date().isoformat()
+        header=[f'#!name = {title}',f'#!desc = {desc}',
                 '#!author = scccroom[https://github.com/scccroom]',
                 '#!homepage = https://github.com/scccroom/Stash',
-                '#!category = 去广告',f'#!date = {date}',f'#!version = {version}',
-                '', '# Derived and modified by scccroom, '+date+'. GPL-3.0-only. No warranty.',
+                '#!category = 去广告',f'#!date = {release_date}',f'#!version = {revision}',
+                '', '# Derived and modified by scccroom, '+release_date+'. GPL-3.0-only. No warranty.',
                 '# https://www.gnu.org/licenses/gpl-3.0.txt',
                 '# Sources and corresponding code in the accompanying source package.']
         if name == 'AdBlock':

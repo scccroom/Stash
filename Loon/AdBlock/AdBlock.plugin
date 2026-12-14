@@ -1,11 +1,11 @@
 #!name = 基础广告拦截器
-#!desc = 200 条广告平台规则，93 条 HTTPDNS 规则。纯规则测试版，无脚本和解密。
+#!desc = V1 正式版 · 200 条广告平台规则，93 条 HTTPDNS 规则。无需脚本或 HTTPS 解密。
 #!author = scccroom[https://github.com/scccroom]
 #!homepage = https://github.com/scccroom/Stash
 #!icon = https://raw.githubusercontent.com/scccroom/Stash/main/Loon/AdBlock/TencentAd.png
 #!category = 去广告
 #!date = 2026-12-14
-#!version = 2026.12.14.2
+#!version = 2026.12.14.3
 
 # Derived and modified by scccroom, 2026-12-14. GPL-3.0-only. No warranty.
 # https://www.gnu.org/licenses/gpl-3.0.txt

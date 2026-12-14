@@ -1,5 +1,8 @@
 {
-  "version": "2026.12.14.2",
+  "version": "2026.12.14.3",
+  "release": "V1 正式版",
+  "split_version": "2026.12.14.1",
+  "rules_sha256": "1fd7c133299eed09291ef3776e75f663a04fa5c0bc4e2b7295bd4fc441ad46f9",
   "upstream": [
     [
       "v2fly/domain-list-community",

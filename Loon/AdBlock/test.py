@@ -1,7 +1,35 @@
 from pathlib import Path
 from collections import Counter
 from ipaddress import ip_network
-from build import ROOT,build,matches
+from build import ROOT,cfg,matches
+import hashlib
+import re
+
+def release_checks(rows):
+    text=(ROOT/'AdBlock.plugin').read_text(encoding='utf8')
+    body=text[text.index('[Rule]'):]
+    digest=hashlib.sha256(body.encode('utf8')).hexdigest()
+    assert digest==cfg['rules_sha256'], f'Rule changes require review: {digest}'
+    assert f"#!version = {cfg['version']}\n" in text
+    assert f"#!desc = {cfg['release']} · " in text and '测试版' not in text
+    assert text.count('#!icon = https://')==1
+    bank=ROOT.parent.parent/'BankVPNGuard_Loon.plugin'
+    if not bank.exists():
+        print('Bank cross-check skipped: standalone copy')
+        return
+    data=bank.read_text(encoding='utf8')
+    direct=re.findall(r'^(DOMAIN(?:-SUFFIX)?),([^,]+),DIRECT$',data,re.M)
+    assert direct, 'No bank domains parsed'
+    for kind,host in direct:
+        assert not hit(rows,host),host
+        if kind=='DOMAIN-SUFFIX':
+            assert not any(matches(d,host) for k,d,*_ in rows if k.startswith('DOMAIN')),host
+    ips=[ip_network(h) for k,h,*_ in rows if k.startswith('IP-')]
+    for addr in re.findall(r'IP-CIDR6?,([0-9a-fA-F.:/]+),',data):
+        target=ip_network(addr)
+        assert not any(x.version==target.version and x.overlaps(target) for x in ips),addr
+    print('Bank direct domains checked:',len(direct))
+
 def parse(name):
     data=(ROOT/(name+'.plugin')).read_text(encoding='utf8').splitlines()
     assert [s for s in data if s.startswith('[')]==['[Rule]']
@@ -19,6 +47,7 @@ def hit(rows,x):
 def test():
     ads,dns,allrules=map(parse,['BlockAdvertisers','BlockHTTPDNS','AdBlock'])
     assert ads+dns==allrules
+    release_checks(allrules)
     for h in 'sdk.e.qq.com mi.gdt.qq.com mobads.baidu.com open.e.kuaishou.com api.pangolin-sdk-toutiao.com pagead2.googlesyndication.com ads.unity3d.com'.split():
         assert hit(ads,h),h
     for h in 'httpdns.alicdn.com dns.jd.com httpdns.baidu.com dns.weixin.qq.com httpdns.bilivideo.com a.httpdns.pro'.split():
