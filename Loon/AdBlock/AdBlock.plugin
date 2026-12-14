@@ -2,15 +2,16 @@
 #!desc = 200 条广告平台规则，93 条 HTTPDNS 规则。纯规则测试版，无脚本和解密。
 #!author = scccroom[https://github.com/scccroom]
 #!homepage = https://github.com/scccroom/Stash
-#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/RemoveAds.png
+#!icon = https://raw.githubusercontent.com/scccroom/Stash/main/Loon/AdBlock/TencentAd.png
 #!category = 去广告
 #!date = 2026-12-14
-#!version = 2026.12.14.1
+#!version = 2026.12.14.2
 
 # Derived and modified by scccroom, 2026-12-14. GPL-3.0-only. No warranty.
 # https://www.gnu.org/licenses/gpl-3.0.txt
 # Sources and corresponding code in the accompanying source package.
-# Icon: RemoveAds.png by luestr/IconResource (CC BY-NC-SA 4.0, unchanged) https://creativecommons.org/licenses/by-nc-sa/4.0/
+# Icon: TencentAd.png by luestr/IconResource (CC BY-NC-SA 4.0, unchanged) https://creativecommons.org/licenses/by-nc-sa/4.0/
+# https://github.com/luestr/IconResource/blob/173d41fe13f74590ab9449ee1ae1feb7be2f2b5b/Website_icon/120px/TencentAd.png
 # https://github.com/v2fly/domain-list-community/tree/de0da556efcedcde5a4f8e8499207418de689981
 # https://github.com/VirgilClyne/GetSomeFries/tree/b4aa767bcbc4d39bea5b549a3277a00517891d1e
 # https://github.com/scccroom/Stash/tree/5fc9a5f281836b8113202e30311518efea4bed9b

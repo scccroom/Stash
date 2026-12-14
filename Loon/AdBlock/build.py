@@ -66,8 +66,9 @@ def build():
                 '# https://www.gnu.org/licenses/gpl-3.0.txt',
                 '# Sources and corresponding code in the accompanying source package.']
         if name == 'AdBlock':
-            header.insert(4, '#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/RemoveAds.png')
-            header.append('# Icon: RemoveAds.png by luestr/IconResource (CC BY-NC-SA 4.0, unchanged) https://creativecommons.org/licenses/by-nc-sa/4.0/')
+            header.insert(4, '#!icon = https://raw.githubusercontent.com/scccroom/Stash/main/Loon/AdBlock/TencentAd.png')
+            header.append('# Icon: TencentAd.png by luestr/IconResource (CC BY-NC-SA 4.0, unchanged) https://creativecommons.org/licenses/by-nc-sa/4.0/')
+            header.append('# https://github.com/luestr/IconResource/blob/173d41fe13f74590ab9449ee1ae1feb7be2f2b5b/Website_icon/120px/TencentAd.png')
         for repo,sha in cfg['upstream']:
             if repo.startswith('Virgil') and name=='BlockAdvertisers':continue
             if repo.startswith('sccc') and name=='BlockHTTPDNS':continue
