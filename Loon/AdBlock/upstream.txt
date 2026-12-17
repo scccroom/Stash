@@ -139,7 +139,6 @@ data/bytedance pglstatp-toutiao-b.com @ads
 data/bytedance pglstatp-toutiao.com @ads
 data/bytedance sf3-ttcdn-tos.pstatp.com @ads
 data/bytedance shoppingads.cn @ads
-data/category-ads 51.la
 data/category-ads 51y5.net
 data/category-ads a.adtng.com
 data/category-ads aaxads.com
@@ -175,7 +174,6 @@ data/category-ads click.ali213.net
 data/category-ads cnaa123.com
 data/category-ads contentabc.com
 data/category-ads cretgate.com
-data/category-ads data.flurry.com
 data/category-ads decide.mixpanel.com
 data/category-ads emogi.com
 data/category-ads ero-advertising.com
@@ -292,7 +290,6 @@ data/category-httpdns-cn httpdns1.cc.cdnhwc5.com @ads
 data/category-httpdns-cn httpdnsmultiapivip.meituan.com @ads
 data/category-httpdns-cn httpdnsvip.meituan.com @ads
 data/category-httpdns-cn httpsdns.baidu.com @ads
-data/category-httpdns-cn kuaishou.httpdns.pro @ads
 data/category-httpdns-cn lofter.httpdns.c.163.com @ads
 data/category-httpdns-cn music.httpdns.c.163.com @ads
 data/google 2mdn-cn.net @ads
@@ -318,6 +315,7 @@ data/google app-measurement.com @ads
 data/google doubleclick-cn.net @ads
 data/google doubleclick.cn @ads
 data/google doubleclick.com @ads
+data/google doubleclick.ne.jp @ads
 data/google doubleclick.net @ads
 data/google fcmatch.google.com @ads
 data/google full:analytics.google.com @ads

@@ -1,16 +1,16 @@
 #!name = 广告平台拦截器
-#!desc = 200 条广告平台规则，不含 HTTPDNS。纯规则测试版，无脚本和解密。
+#!desc = 201 条广告平台规则，不含 HTTPDNS。纯规则测试版，无脚本和解密。
 #!author = scccroom[https://github.com/scccroom]
 #!homepage = https://github.com/scccroom/Stash
 #!category = 去广告
-#!date = 2026-12-14
-#!version = 2026.12.14.1
+#!date = 2026-12-17
+#!version = 2026.12.17.1
 
-# Derived and modified by scccroom, 2026-12-14. GPL-3.0-only. No warranty.
+# Derived and modified by scccroom, 2026-12-17. GPL-3.0-only. No warranty.
 # https://www.gnu.org/licenses/gpl-3.0.txt
 # Sources and corresponding code in the accompanying source package.
-# https://github.com/v2fly/domain-list-community/tree/de0da556efcedcde5a4f8e8499207418de689981
-# https://github.com/scccroom/Stash/tree/5fc9a5f281836b8113202e30311518efea4bed9b
+# https://github.com/v2fly/domain-list-community/tree/345470dac5b0f053cfa7733a93a8fc5858baed67
+# https://github.com/scccroom/Stash/tree/e690b62701b4681cf72e35276e868ff0e7745832
 # MIT License
 # 
 # Copyright (c) 2018-2019 V2Ray
@@ -147,6 +147,7 @@ DOMAIN-SUFFIX,cpro.baidu.com,REJECT
 DOMAIN-SUFFIX,cpro.baidustatic.com,REJECT
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,doubleclick.cn,REJECT
+DOMAIN-SUFFIX,doubleclick.ne.jp,REJECT
 DOMAIN-SUFFIX,dup.baidustatic.com,REJECT
 DOMAIN-SUFFIX,eduad.baidu.com,REJECT
 DOMAIN-SUFFIX,exoclick.com,REJECT

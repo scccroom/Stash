@@ -1,12 +1,12 @@
 {
-  "version": "2026.12.14.3",
+  "version": "2026.12.17.1",
   "release": "V1 正式版",
-  "split_version": "2026.12.14.1",
-  "rules_sha256": "1fd7c133299eed09291ef3776e75f663a04fa5c0bc4e2b7295bd4fc441ad46f9",
+  "split_version": "2026.12.17.1",
+  "rules_sha256": "a1df335923f4180847761eef4f011c2721a22cff50f11166f29d6793b8a3333b",
   "upstream": [
     [
       "v2fly/domain-list-community",
-      "de0da556efcedcde5a4f8e8499207418de689981"
+      "345470dac5b0f053cfa7733a93a8fc5858baed67"
     ],
     [
       "VirgilClyne/GetSomeFries",
@@ -14,7 +14,7 @@
     ],
     [
       "scccroom/Stash",
-      "5fc9a5f281836b8113202e30311518efea4bed9b"
+      "e690b62701b4681cf72e35276e868ff0e7745832"
     ]
   ],
   "v2files": [
