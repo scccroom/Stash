@@ -1,7 +1,7 @@
 from pathlib import Path
 from collections import Counter
 from ipaddress import ip_network
-from build import ROOT,cfg,matches
+from build import ROOT,cfg,matches,compile_list,lines
 import hashlib
 import re
 
@@ -44,9 +44,32 @@ def parse(name):
     return rows
 def hit(rows,x):
     return any((k=='DOMAIN' and x==h) or (k=='DOMAIN-SUFFIX' and matches(x,h)) for k,h,*_ in rows)
+def check_protected(rows):
+    domains = [h for k,h,*_ in rows if k.startswith('DOMAIN')]
+    networks = [ip_network(h) for k,h,*_ in rows if k.startswith('IP-')]
+    for entry in lines('exclude.list'):
+        try:
+            target = ip_network(entry)
+        except ValueError:
+            assert not hit(rows, entry), entry
+            assert not any(matches(h, entry) for h in domains), entry
+        else:
+            assert not any(n.overlaps(target) for n in networks if n.version == target.version), entry
+
+    for host in (
+        'apps.apple.com music.apple.com buy.itunes.apple.com bag.itunes.apple.com '
+        'api.music.apple.com chatgpt.com auth.openai.com gemini.google.com '
+        'web.telegram.org api.telegram.org raw.githubusercontent.com api.github.com '
+        'www.youtube.com www.gamersky.com'
+    ).split():
+        assert not hit(rows, host), host
+
 def test():
     ads,dns,allrules=map(parse,['BlockAdvertisers','BlockHTTPDNS','AdBlock'])
     assert ads+dns==allrules
+    check_protected(allrules)
+    for name, rows in [('ads.list', ads), ('httpdns.list', dns)]:
+        assert compile_list(name) == [','.join(row) for row in rows], name
     release_checks(allrules)
     for h in 'sdk.e.qq.com mi.gdt.qq.com mobads.baidu.com open.e.kuaishou.com api.pangolin-sdk-toutiao.com pagead2.googlesyndication.com ads.unity3d.com'.split():
         assert hit(ads,h),h
