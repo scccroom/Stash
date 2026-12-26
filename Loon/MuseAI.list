@@ -1,0 +1,28 @@
+# Muse AI 分流（Loon 订阅规则）
+# 作者：scccroom
+# 更新：2026-12-26
+# 仓库：https://github.com/scccroom/Stash
+# 域名参考：https://github.com/juner922/muse-loon-rules
+# 在 Loon 中选择策略，排在有重叠的通用订阅之前。
+
+# Muse 与 Meta AI
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,meta.ai
+
+# 云端电脑及用户内容
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,ecto1usercontent.com
+DOMAIN,hatch.ecto1.ai
+DOMAIN,node.hatch.one
+
+# Meta 隐私网关，仅匹配指定主机
+DOMAIN,meta.privacy-gateway.cloudflare.com
+DOMAIN,meta.hpke-keys.privacy-gateway.cloudflare.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+
+# 账号与共享连接。其他应用访问相同主机时也会命中。
+DOMAIN,auth.meta.com
+DOMAIN,ep7.facebook.com
