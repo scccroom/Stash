@@ -25,4 +25,5 @@ DOMAIN,meta-ohttp-config-prod.fastly-edge.com
 
 # 账号与共享连接。其他应用访问相同主机时也会命中。
 DOMAIN,auth.meta.com
+DOMAIN,meta.graph.meta.com
 DOMAIN,ep7.facebook.com
