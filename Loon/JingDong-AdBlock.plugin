@@ -1,0 +1,36 @@
+#!name = 京东去广告
+#!desc = V1 · 过滤京东开屏、首页广告卡片及部分广告域名。需要复写和 MitM，无外部脚本。
+#!author = scccroom[https://github.com/scccroom]
+#!homepage = https://github.com/scccroom/Stash
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/JD.png
+#!category = 去广告
+#!date = 2026-12-27
+#!version = 2026.12.27.1
+
+# Loon 自用版。接口与广告域名参考 your98k/Rule-Hub 京东 v3.1.1
+# https://github.com/your98k/Rule-Hub/blob/23f8ae1026eddc5725cddddaf0672a4b363b8113/Stash/JingDong.stoverride
+# 不引入比价、Cookie、外部脚本或全站传输协议限制。
+
+[Rule]
+DOMAIN,bdsp.x.jd.com,REJECT
+DOMAIN,bdsp-x.jd.com,REJECT
+DOMAIN,dsp-x.jd.com,REJECT
+DOMAIN,c-nfa.jd.com,REJECT
+DOMAIN,img-x.jd.com,REJECT
+DOMAIN,ad.3.cn,REJECT
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+DOMAIN-SUFFIX,ads-union.jd.com,REJECT
+DOMAIN-SUFFIX,ads.union.jd.com,REJECT
+
+[Rewrite]
+# 只调整已有的广告降级标记，保留其他配置。
+^https://(?:api|beta-api|squnit-api)\.m\.jd\.com(?::443)?/(?:client\.action|api)?\?(?:[^&#]*&)*functionId=basicConfig(?:&|$) response-body-json-jq 'if ((try .data.JDAdsCore.adDegradationConfig.degraded catch null) // null)=="0" then .data.JDAdsCore.adDegradationConfig.degraded="1" else . end'
+# 开屏素材。保留原有字段类型和非广告数据。
+^https://(?:api|beta-api|squnit-api)\.m\.jd\.com(?::443)?/(?:client\.action|api)?\?(?:[^&#]*&)*functionId=(?:start|startup)(?:&|$) response-body-json-jq 'def strip: if type=="object" then with_entries(if ((.key=="images" or .key=="imagesV2" or .key=="startImages" or .key=="splashImages" or .key=="adImages" or .key=="splashAd" or .key=="adList" or .key=="controlMaterials") and (.value|type)=="array") then .value=[] elif ((.key=="showTimesDaily" or .key=="countdown" or .key=="fixedDisplayTime") and ((.value|type)=="number" or (.value|type)=="string")) then .value=(if (.value|type)=="string" then "0" else 0 end) else . end) else . end; strip | if type=="object" and (.data|type)=="object" then .data |= strip else . end'
+# 空查询串仅在响应具备开屏特征时处理。
+^https://(?:api|beta-api|squnit-api)\.m\.jd\.com(?::443)?/client\.action\?$ response-body-json-jq 'if type=="object" and (has("requestStartMins") or has("showStartMins")) and (has("showTimesDaily") or has("splashImages") or has("startImages") or has("images") or has("imagesV2")) then with_entries(if ((.key=="images" or .key=="imagesV2" or .key=="startImages" or .key=="splashImages" or .key=="adImages" or .key=="splashAd" or .key=="adList" or .key=="controlMaterials") and (.value|type)=="array") then .value=[] elif ((.key=="showTimesDaily" or .key=="countdown" or .key=="fixedDisplayTime") and ((.value|type)=="number" or (.value|type)=="string")) then .value=(if (.value|type)=="string" then "0" else 0 end) else . end) else . end'
+# 首页仅移除带广告标记的楼层，保留频道、优惠券与普通推荐。
+^https://(?:api|beta-api|squnit-api)\.m\.jd\.com(?::443)?/(?:client\.action|api)?\?(?:[^&#]*&)*functionId=welcomeHome(?:&|$) response-body-json-jq 'def ad: .==true or .==1 or .=="1"; if type=="object" and (.floorList|type)=="array" then .floorList |= map(select(if type=="object" then ((.isAd|ad) or (.adFlag|ad) or ((.templateId // "")|tostring|startswith("recommend_ad_"))) | not else true end)) else . end'
+
+[Mitm]
+hostname = api.m.jd.com, beta-api.m.jd.com, squnit-api.m.jd.com
