@@ -123,5 +123,33 @@ class JingDong(unittest.TestCase):
         self.check("?functionId=wareBusiness", dict(item, liveInfo={"title": "直播讲解"}), item)
 
 
+    def test_shared_business_beats_generic_timers(self):
+        photos = {"images": ["sku.jpg"], "imagesV2": ["sku2.jpg"], "countdown": 30,
+                  "requestStartMins": 10, "showTimesDaily": 2}
+        for suffix in ("", "?"):
+            for key in ("orderId", "skuId", "wareId", "cartInfo", "couponId", "couponList", "coupon"):
+                obj = {key: "1", "data": photos}
+                self.check(suffix, obj, obj)
+            item = {"skuId": 1, "showStartMins": 1, "images": ["sku"]}
+            self.check(suffix, item, item)
+            mixed = dict(photos, orderId=1, splashAd={"url": "ad"}, adImages=["ad"])
+            self.check(suffix, mixed, dict(mixed, splashAd={}, adImages=[]))
+            obj = {"result": [item, photos]}
+            self.check(suffix, obj, {"result": [item, dict(photos, images=[], imagesV2=[],
+                                                         countdown=0, showTimesDaily=0)]})
+
+    def test_explicit_start_stays_strong(self):
+        obj = {"skuId": 1, "images": ["ad"], "showStartMins": "1", "requestStartMins": 5}
+        for suffix in (START, "?functionId=start", START + "&functionId=start"):
+            self.check(suffix, obj, dict(obj, images=[], showStartMins="999999"))
+
+    def test_recommend_coupon(self):
+        cards = [{"isAd": 1, "couponId": 1}, {"adFlag": "1", "data": {"couponList": [1]}},
+                 {"skuId": 2}]
+        for fn in ("uniformRecommend9", "uniformRecommend93"):
+            self.check("?functionId=" + fn,
+                       {"wareInfoList": cards + [{"isAd": 1}], "hasNext": True},
+                       {"wareInfoList": cards, "hasNext": True})
+
 if __name__ == "__main__":
     unittest.main()
