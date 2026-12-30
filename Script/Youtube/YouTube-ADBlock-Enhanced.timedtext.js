@@ -4,11 +4,18 @@
   var realConsole = console;
   var TAG = "[YTTR-3f91]";
   var finished = false;
+  // Share one budget across decoding, parallel groups, chunks and host retries.
+  var deadline = Date.now() + 20000;
+  var watchdog;
+  function remainingMs() {
+    return finished ? 0 : Math.max(0, deadline - Date.now());
+  }
   var argument = typeof $argument === "undefined" ? "" : $argument;
 
   function done(value) {
     if (finished) return;
     finished = true;
+    if (watchdog != null && typeof clearTimeout === "function") clearTimeout(watchdog);
     realDone(value === undefined ? {} : value);
   }
 
@@ -177,7 +184,9 @@
       if (!httpClient || typeof httpClient.get !== "function") return resolve(null);
       var isStash = typeof $environment !== "undefined" && $environment && $environment["stash-version"];
       var isLoon = !isStash && typeof $loon === "string";
-      var requestTimeout = isLoon ? 8000 : 6;
+      var left = remainingMs();
+      if (left < 1000) return resolve(null);
+      var requestTimeout = isLoon ? Math.min(8000, left) : Math.min(6, Math.floor(left / 1000));
       var settled = false;
       var timer = 0;
       if (typeof setTimeout === "function") {
@@ -186,7 +195,7 @@
             settled = true;
             resolve(null);
           }
-        }, 9000);
+        }, Math.min(9000, left));
       }
       try {
         httpClient.get({
@@ -200,6 +209,7 @@
           if (settled) return;
           settled = true;
           if (timer && typeof clearTimeout === "function") clearTimeout(timer);
+          if (!remainingMs()) return resolve(null);
           if (error || !response || Number(response.status) !== 200) {
             if (typeof console !== "undefined") {
               console.log(TAG + " google_status=" + (response ? String(response.status) : "error"));
@@ -224,12 +234,12 @@
     if (!httpClient || !text || !text.trim()) return null;
     var chunks = splitText(text, 1800);
     var segments = [];
-    var started = Date.now();
     for (var i = 0; i < chunks.length; i++) {
-      if (Date.now() - started > 20000) return null;
+      if (remainingMs() < 1000) return null;
       var bases = ["https://translate.googleapis.com", "https://translate.google.com", "https://translate.google.cn"];
       var raw = null;
       for (var b = 0; b < bases.length && !raw; b++) {
+        if (remainingMs() < 1000) return null;
         raw = await httpGet(translateUrl(chunks[i], language, bases[b]), httpClient);
       }
       if (!raw) return null;
@@ -266,10 +276,9 @@
       groups.push({ start: i, items: lines.slice(i, i + groupSize) });
     }
     var cursor = 0;
-    var started = Date.now();
     async function worker() {
       while (true) {
-        if (Date.now() - started > 20000) return;
+        if (remainingMs() < 1000) return;
         var group = groups[cursor++];
         if (!group) return;
         var result = null;
@@ -408,16 +417,6 @@
     if (typeof ArrayBuffer !== "undefined" && value instanceof ArrayBuffer) return new Uint8Array(value);
     if (typeof value === "string") return textEncoder.encode(value);
     return null;
-  }
-
-  function headHex(value) {
-    var bytes = bytesOf(value);
-    if (!bytes) return "none";
-    var output = "";
-    for (var i = 0; i < Math.min(16, bytes.length); i++) {
-      output += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
-    }
-    return output || "empty";
   }
 
   function header(name) {
@@ -654,6 +653,11 @@
       var language = normalizeLanguage(argumentObject.captionLang);
       var responseBody = $response && $response.body;
       var originalBody = responseBody;
+      if (typeof setTimeout === "function") {
+        watchdog = setTimeout(function () {
+          done(originalBody !== undefined ? { body: originalBody } : {});
+        }, remainingMs());
+      }
       var httpClient = typeof $httpClient === "undefined" ? null : $httpClient;
       var rawBytes = bytesOf(responseBody);
       var originalLength = rawBytes ? rawBytes.length : (typeof responseBody === "string" ? responseBody.length : -1);
@@ -673,7 +677,7 @@
         realConsole.log(TAG + " script=timedtext endpoint=timedtext target=" + language +
           " format=none lines=0 translated=0 changed=0 bodyLen=" + originalLength +
           " bodyType=" + typeOf(responseBody) + " ct=" + safeText(contentType) +
-          " ce=" + safeText(contentEncoding) + " gz=" + gz + " head=" + headHex(responseBody) + "|done");
+          " ce=" + safeText(contentEncoding) + " gz=" + gz + "|done");
         return done({});
       }
       var format = detectFormat(body);
@@ -691,7 +695,7 @@
         realConsole.log(TAG + " script=timedtext endpoint=timedtext target=off format=" + format +
           " lines=0 translated=0 changed=0 bodyLen=" + originalLength +
           " bodyType=" + typeOf(responseBody) + " ct=" + safeText(contentType) +
-          " ce=" + safeText(contentEncoding) + " gz=" + gz + " head=" + headHex(responseBody) + "|done");
+          " ce=" + safeText(contentEncoding) + " gz=" + gz + "|done");
         return done(originalBody !== undefined ? { body: originalBody } : {});
       }
       var result = null;
@@ -712,13 +716,13 @@
       var xmlNodes = result && typeof result.nodes === "number" ? result.nodes : 0;
       var xmlLines = result && typeof result.lines === "number" ? result.lines : 0;
       var translatedCount = result && typeof result.translated === "number" ? result.translated : (result ? result.lines : 0);
-      if (!result || !changed) {
+      if (!remainingMs() || !result || !changed) {
         realConsole.log(TAG + " script=timedtext endpoint=timedtext target=" + language +
           " format=" + format + " lines=" + xmlLines + " translated=" + translatedCount +
           " xmlNodes=" + xmlNodes + " xmlTags=" + tagSummary(result && result.tags) +
           " changed=0 bodyLen=" + originalLength +
           " bodyType=" + typeOf(responseBody) + " ct=" + safeText(contentType) +
-          " ce=" + safeText(contentEncoding) + " gz=" + gz + " head=" + headHex(responseBody) + "|done");
+          " ce=" + safeText(contentEncoding) + " gz=" + gz + "|done");
         return done(originalBody !== undefined ? { body: originalBody } : {});
       }
       var outputBody = typeof result.body === "string" ? textEncoder.encode(result.body) : result.body;
@@ -727,7 +731,7 @@
         " xmlNodes=" + xmlNodes + " xmlTags=" + tagSummary(result && result.tags) +
         " changed=1 bodyLen=" + originalLength + " bodyType=" + typeOf(responseBody) +
         " ct=" + safeText(contentType) + " ce=" + safeText(contentEncoding) +
-        " gz=" + gz + " head=" + headHex(responseBody) + "|done");
+        " gz=" + gz + "|done");
       done({ body: outputBody });
     } catch (error) {
       realConsole.log(TAG + " script=timedtext endpoint=timedtext error");
