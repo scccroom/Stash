@@ -138,6 +138,18 @@ class JingDong(unittest.TestCase):
             self.check(suffix, obj, {"result": [item, dict(photos, images=[], imagesV2=[],
                                                          countdown=0, showTimesDaily=0)]})
 
+    def test_shared_alternate_business_ids(self):
+        fields = {"images": ["product"], "requestStartMins": 30, "countdown": 10}
+        for key in ("productId", "orderNo", "sku"):
+            item = {key: 123, **fields}
+            for suffix in ("", "?"):
+                self.check(suffix, {"data": item}, {"data": item})
+                self.check(suffix, {key: 123, "result": fields}, {key: 123, "result": fields})
+                mixed = dict(item, splashAd={"url": "ad"}, adImages=["ad"])
+                self.check(suffix, {"data": [mixed]},
+                           {"data": [dict(mixed, splashAd={}, adImages=[])]})
+            self.check(START, item, dict(item, images=[], countdown=0))
+
     def test_explicit_start_stays_strong(self):
         obj = {"skuId": 1, "images": ["ad"], "showStartMins": "1", "requestStartMins": 5}
         for suffix in (START, "?functionId=start", START + "&functionId=start"):
